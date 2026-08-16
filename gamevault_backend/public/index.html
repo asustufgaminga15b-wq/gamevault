@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GameVault — Digital Game Items</title>
+<style>
+:root{--bg:#050308;--card:#0d0913;--card2:#130c1c;--purple:#9d2cff;--purple2:#6d17df;--text:#fff;--muted:#a59bb1;--line:rgba(181,93,255,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 10%,rgba(153,42,255,.18),transparent 27%),radial-gradient(circle at 15% 35%,rgba(92,19,151,.13),transparent 24%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(5,3,8,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{height:74px;display:flex;align-items:center;gap:26px}.brand{font-size:21px;font-weight:900;display:flex;align-items:center;gap:9px}.brand em{font-style:normal;color:#a23aff}.mark{width:27px;height:27px;border-radius:8px;transform:rotate(45deg);background:linear-gradient(135deg,#d77cff,#6c14dc);box-shadow:0 0 22px rgba(155,44,255,.5)}.mark:after{content:"";display:block;background:#07030a;width:11px;height:11px;margin:8px;border-radius:3px}
+nav{display:flex;gap:24px;margin-left:20px}nav a{font-size:13px;color:#c8bfD0}nav a:hover{color:#fff}.actions{margin-left:auto;display:flex;gap:8px}.icon,.owner{background:#0d0912;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:9px;height:40px}.icon{width:40px}.owner{padding:0 12px;font-size:12px;font-weight:800}
+.cart-dot{position:absolute;transform:translate(13px,-13px);padding:2px 6px;border-radius:20px;background:#962aff;font-size:10px}
+.hero{min-height:560px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}.eyebrow{color:#bf6aff;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(48px,6.2vw,80px);line-height:.92;letter-spacing:-3px;margin:18px 0}h1 span{color:#9e2dff;text-shadow:0 0 28px rgba(158,45,255,.32)}.hero p{max-width:520px;color:var(--muted);line-height:1.7}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid var(--line);background:#120a18;color:#fff;border-radius:10px;padding:12px 16px;font-weight:800}.btn.primary{background:linear-gradient(135deg,#ad39ff,#7217df);box-shadow:0 0 26px rgba(142,35,255,.24)}.btn:hover{transform:translateY(-2px)}
+.hero-art{min-height:400px;display:grid;place-items:center;position:relative}.orb{width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(172,68,255,.27),rgba(87,16,130,.1) 40%,transparent 70%);filter:blur(4px);position:absolute}.hero-card{width:280px;height:350px;border:1px solid rgba(194,103,255,.35);border-radius:24px;background:linear-gradient(150deg,#271039,#0a0610);transform:rotate(-7deg);box-shadow:0 0 60px rgba(150,43,255,.25);display:grid;place-items:center;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(190,84,255,.3),transparent 35%)}.hero-symbol{font-size:120px;filter:drop-shadow(0 0 25px #ad39ff);z-index:1}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(12,8,16,.9)}.benefit{padding:20px;border-right:1px solid rgba(255,255,255,.07)}.benefit:last-child{border:0}.benefit b{display:block;font-size:12px}.benefit span{display:block;color:#8d8598;font-size:11px;margin-top:6px}
+section{padding:66px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.head h2{margin:0;font-size:30px}.head p{margin:6px 0 0;color:#8f8798;font-size:12px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.game{padding:20px 10px;border-radius:14px;background:#0d0912;border:1px solid var(--line);color:#fff;font-weight:900}.game:hover,.game.active{border-color:rgba(183,91,255,.75);box-shadow:0 0 25px rgba(143,36,255,.17);transform:translateY(-4px)}.game span{display:block;font-size:27px;margin-bottom:8px;color:#b348ff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:linear-gradient(180deg,#140d1b,#0a0710);border:1px solid var(--line);border-radius:15px;padding:11px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:box-shadow .2s,border-color .2s;will-change:transform}.product:hover{--ty:-8px;border-color:rgba(180,82,255,.7);box-shadow:0 24px 45px rgba(93,16,150,.22)}.art{aspect-ratio:1;background:radial-gradient(circle at 50% 42%,rgba(167,56,255,.25),transparent 40%),#08050c;border-radius:12px;display:grid;place-items:center;overflow:hidden}.art img{max-width:82%;max-height:82%;object-fit:contain}.fake-art{font-size:72px;filter:drop-shadow(0 0 22px #a72eff)}.badge{position:absolute;margin:10px 0 0 10px;background:#6e18ba;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:900;z-index:2}.name{font-weight:800;font-size:14px;margin:11px 2px 4px}.game-name{font-size:11px;color:#7e7589}.price{font-size:18px;font-weight:900;color:#b242ff;margin:8px 2px 11px}.product .buy{width:100%;padding:10px;border-radius:9px;background:#160c21;color:#fff;border:1px solid rgba(181,88,255,.42);font-weight:800}.product .buy:hover{background:#7420db}
+.sell-box{border:1px solid var(--line);background:linear-gradient(90deg,rgba(60,16,84,.45),rgba(17,8,24,.65));border-radius:17px;padding:24px;display:flex;align-items:center;gap:20px}.sell-box .copy{flex:1}.sell-box h3{margin:0 0 5px}.sell-box p{margin:0;color:#918799;font-size:12px;line-height:1.6}
+footer{border-top:1px solid rgba(255,255,255,.06);padding:45px 0 25px;color:#8e8698}.foot{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:30px}.foot h4{color:#fff;margin:0 0 12px}.foot a{display:block;font-size:12px;margin:9px 0}.copy{border-top:1px solid rgba(255,255,255,.06);margin-top:28px;padding-top:17px;font-size:11px;display:flex;justify-content:space-between}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);display:none;z-index:90}.overlay.open{display:block}.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(450px,92vw);background:#0c0710;border:1px solid rgba(180,82,255,.5);border-radius:17px;padding:23px;z-index:100;display:none;box-shadow:0 30px 100px rgba(0,0,0,.65)}.modal.open{display:block}.modal h3{margin:0 0 8px}.modal p{color:#92899b;font-size:12px;line-height:1.6}.close{position:absolute;right:12px;top:9px;border:0;background:none;color:#aaa;font-size:22px}.field{width:100%;padding:11px 12px;background:#08050b;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:9px;outline:none;margin-top:8px}
+.drawer{position:fixed;top:0;right:0;width:min(410px,94vw);height:100%;background:#0a0610;border-left:1px solid var(--line);z-index:100;padding:23px;transform:translateX(100%);transition:.25s;box-shadow:-25px 0 70px rgba(0,0,0,.5)}.drawer.open{transform:none}.drawer h3{margin:0}.cart-head{display:flex;justify-content:space-between;align-items:center}.cart-item{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}.cart-item small{display:block;color:#7f7789;margin-top:4px}.remove{background:none;color:#bb57ff;border:0;font-size:11px}.empty{padding:45px 0;text-align:center;color:#837a8d;font-size:12px}.total{display:flex;justify-content:space-between;font-weight:900;margin:20px 0}
+.toast{position:fixed;right:20px;bottom:20px;background:#150b1f;border:1px solid var(--line);border-radius:11px;padding:12px 15px;z-index:120;opacity:0;transform:translateY(20px);transition:.2s}.toast.show{opacity:1;transform:none}
+.admin{position:fixed;right:20px;top:88px;width:min(440px,92vw);max-height:78vh;overflow:auto;background:#0b0710;border:1px solid rgba(180,82,255,.5);border-radius:17px;padding:20px;z-index:110;display:none;box-shadow:0 30px 90px rgba(0,0,0,.6)}.admin.open{display:block}.admin h3{margin:0}.admin small{color:#90869b}.admin-row{display:grid;gap:7px;margin-top:10px}.admin-list{margin-top:15px}.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid rgba(255,255,255,.06);padding:11px 0}.danger{background:#220b17;border-color:#7d2347}
+@media(max-width:930px){nav{display:none}.hero{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,1fr)}.games{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(2){border:0}.foot{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.products{grid-template-columns:1fr}.hero{padding:35px 0}.hero-art{min-height:300px}.benefits,.games,.foot{grid-template-columns:1fr}.benefit{border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.benefit:last-child{border-bottom:0}.copy{flex-direction:column;gap:7px}}
+
+.chat-launch{
+  position:fixed;right:20px;bottom:20px;z-index:70;
+  border:1px solid rgba(181,88,255,.35);background:linear-gradient(135deg,#aa36ff,#7017df);
+  color:#fff;border-radius:999px;padding:13px 17px;font-weight:900;
+  box-shadow:0 12px 35px rgba(126,25,220,.32)
+}
+.chat-panel{
+  position:fixed;right:20px;bottom:78px;width:min(380px,92vw);height:520px;z-index:105;
+  background:#0a0610;border:1px solid rgba(181,88,255,.42);border-radius:17px;
+  box-shadow:0 28px 90px rgba(0,0,0,.62);display:none;overflow:hidden
+}
+.chat-panel.open{display:flex;flex-direction:column}
+.chat-head{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center}
+.chat-head small{display:block;color:#847a90;margin-top:3px}
+.chat-body{flex:1;overflow:auto;padding:14px;background:linear-gradient(180deg,#0a0610,#08050c)}
+.chat-msg{max-width:78%;padding:9px 11px;border-radius:12px;margin:8px 0;font-size:12px;line-height:1.45}
+.chat-msg.seller{background:#1a0d25;border:1px solid rgba(181,88,255,.16);margin-right:auto}
+.chat-msg.owner{background:#7420db;margin-left:auto}
+.chat-msg time{display:block;font-size:9px;opacity:.55;margin-top:4px}
+.chat-compose{padding:11px;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:7px}
+.chat-compose input{flex:1;min-width:0}
+.chat-send{padding:10px 13px;border-radius:9px;border:1px solid rgba(181,88,255,.3);background:#1b0c27;color:#fff;font-weight:800}
+.chat-empty{color:#857c90;text-align:center;padding:34px 12px;font-size:12px}
+.chat-switch{
+  display:flex;gap:6px;padding:10px;border-bottom:1px solid rgba(255,255,255,.06);background:#0c0711
+}
+.chat-switch button{
+  flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.08);
+  background:#100a16;color:#bdb4c8;font-size:11px;font-weight:800
+}
+.chat-switch button.active{background:#6f1bca;color:#fff;border-color:#9639ff}
+.owner-chat-list{padding:10px;border-bottom:1px solid rgba(255,255,255,.06);max-height:145px;overflow:auto}
+.owner-chat-row{padding:9px;border-radius:9px;background:#100916;margin-bottom:6px;cursor:pointer;border:1px solid transparent}
+.owner-chat-row.active{border-color:rgba(181,88,255,.4);background:#160d1f}
+.owner-chat-row b{font-size:11px}.owner-chat-row small{display:block;color:#82798e;margin-top:3px;font-size:10px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="mark"></span>GAME<em>VAULT</em></a>
+    <nav>
+      <a href="#home">HOME</a><a href="#shop">SHOP</a><a href="#games">GAMES</a><a href="#sell">SELL TO US</a><a href="#support">SUPPORT</a>
+    </nav>
+    <div class="actions">
+      <button class="icon" id="searchBtn" aria-label="Search">⌕</button>
+      <button class="icon" id="cartBtn" aria-label="Cart">🛒<span class="cart-dot" id="count">0</span></button>
+      <button class="icon" id="accountBtn" aria-label="Account">◯</button>
+      <button class="owner" id="ownerBtn">OWNER</button><span id="userStatus" style="font-size:11px;color:#8f8798"></span>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Trusted gaming marketplace</div>
+    <h1>BUY IN-GAME ITEMS.<br><span>PLAY MORE.</span></h1>
+    <p>GameVault sells approved digital items for Roblox, Valorant, Minecraft and Discord. Customers buy from GameVault; sellers sell directly to GameVault.</p>
+    <div class="row"><a class="btn primary" href="#shop">SHOP NOW →</a><button class="btn" id="heroSell">SELL TO GAMEVAULT ↗</button></div>
+  </div>
+  <div class="hero-art"><div class="orb"></div><div class="hero-card"><div class="hero-symbol">✦</div></div></div>
+</section>
+
+<section class="wrap">
+  <div class="benefits">
+    <div class="benefit"><b>⚡ FAST DELIVERY</b><span>Digital items delivered quickly</span></div>
+    <div class="benefit"><b>🛡️ SAFE CHECKOUT</b><span>Protected buying experience</span></div>
+    <div class="benefit"><b>✦ GOOD PRICES</b><span>Fresh items and deals</span></div>
+    <div class="benefit"><b>◉ SUPPORT</b><span>Help when you need it</span></div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap">
+    <div class="head"><div><h2>SHOP BY GAME</h2><p>Click a game to filter the store.</p></div><button class="btn" id="allGames">VIEW ALL</button></div>
+    <div class="games">
+      <button class="game" data-game="ROBLOX"><span>▣</span>ROBLOX</button>
+      <button class="game" data-game="VALORANT"><span>◈</span>VALORANT</button>
+      <button class="game" data-game="MINECRAFT"><span>⛏</span>MINECRAFT</button>
+      <button class="game" data-game="DISCORD"><span>◉</span>DISCORD</button>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head"><div><h2>STORE ITEMS</h2><p>Hover over an item to tilt it. Click buy to add it to your cart.</p></div></div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<section id="sell">
+  <div class="wrap">
+    <div class="sell-box">
+      <div class="copy"><h3>SELL YOUR ITEM TO GAMEVAULT</h3><p>No customer-to-customer selling. Submit your item to us, we review it, make an offer, and purchase approved inventory from you.</p></div>
+      <button class="btn primary" id="sellBtn">SELL TO US →</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="support">
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="brand">GAME<em>VAULT</em></div><p>Digital game items in a clean, gamer-first store.</p></div>
+      <div><h4>SHOP</h4><a href="#shop">All Items</a><a href="#games">Games</a></div>
+      <div><h4>ACCOUNT</h4><a href="#" class="placeholder">Orders</a><a href="#" class="placeholder">Wishlist</a></div>
+      <div><h4>SUPPORT</h4><a href="#" id="contactUsLink">CONTACT US</a></div>
+    </div>
+    <div class="copy"><span>© 2026 GameVault</span><span>All digital items are subject to store rules.</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="drawer" id="cartDrawer">
+  <div class="cart-head"><h3>YOUR CART</h3><button class="close" id="closeCart">×</button></div>
+  <div id="cartItems" style="margin-top:12px"></div>
+  <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+  <button class="btn primary" style="width:100%" id="checkoutBtn">CHECKOUT</button>
+</div>
+
+<div class="modal" id="sellModal">
+  <button class="close" data-close>×</button><h3>SELL TO GAMEVAULT</h3>
+  <p>Fill this out to send your item to GameVault. This demo stores the submission in your browser.</p>
+  <input class="field" id="sellGame" placeholder="Game">
+  <input class="field" id="sellItem" placeholder="Item name / details">
+  <input class="field" id="sellEmail" type="email" placeholder="Your email">
+  <button class="btn primary" id="sendSell" style="width:100%;margin-top:12px">SUBMIT</button>
+</div>
+
+<div class="modal" id="searchModal">
+  <button class="close" data-close>×</button><h3>SEARCH STORE</h3>
+  <input class="field" id="searchInput" placeholder="Search item or game">
+  <button class="btn primary" id="doSearch" style="width:100%;margin-top:12px">SEARCH</button>
+</div>
+
+<div class="modal" id="accountModal">
+  <button class="close" data-close>×</button><h3>ACCOUNT</h3>
+  <p>Sign in as a seller or create a seller account.</p>
+  <input class="field" id="accountEmail" type="email" placeholder="Email">
+  <input class="field" id="accountPassword" type="password" placeholder="Password (8+ characters)">
+  <input class="field" id="accountName" placeholder="Display name (optional)">
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="signIn" style="flex:1">SIGN IN</button><button class="btn" id="register" style="flex:1">CREATE ACCOUNT</button></div>
+</div>
+
+<div class="modal" id="ownerLogin">
+  <button class="close" data-close>×</button><h3>OWNER LOGIN</h3>
+  <p>Owner login is checked by the server. Your owner password is stored only in the backend environment/database hash.</p>
+  <input class="field" id="ownerEmail" type="email" placeholder="Owner email">
+  <input class="field" id="ownerPass" type="password" placeholder="Owner password">
+  <button class="btn primary" id="ownerLoginBtn" style="width:100%;margin-top:12px">ENTER OWNER AREA</button>
+</div>
+
+<div class="admin" id="admin">
+  <button class="close" id="closeAdmin">×</button><h3>OWNER INVENTORY</h3><button class="btn" id="openOwnerChat" style="width:100%;margin-top:10px">OPEN SELLER CHATS</button>
+  <p><small>Add or remove the products displayed in the store.</small></p>
+  <div class="admin-row"><label>Name</label><input class="field" id="pName"></div>
+  <div class="admin-row"><label>Game</label><select class="field" id="pGame"><option>ROBLOX</option><option>VALORANT</option><option>MINECRAFT</option><option>DISCORD</option></select></div>
+  <div class="admin-row"><label>Price</label><input class="field" id="pPrice" type="number" step="0.01"></div>
+  <div class="admin-row"><label>Badge</label><input class="field" id="pBadge" placeholder="NEW"></div>
+  <div class="admin-row"><label>Emoji / icon</label><input class="field" id="pIcon" placeholder="✦"></div>
+  <div class="admin-row">
+    <label>Product photo</label>
+    <input class="field" id="pPhoto" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+    <small>Choose a photo from your device (max 3 MB).</small>
+  </div>
+  <div id="photoPreview" style="margin-top:10px"></div>
+  <button class="btn primary" id="addProduct" style="width:100%;margin-top:12px">ADD ITEM</button>
+  <div class="admin-list" id="adminList"></div>
+</div>
+
+
+<div class="modal" id="contactModal">
+  <button class="close" data-close>×</button>
+  <h3>CONTACT US</h3>
+  <div style="margin-top:18px;padding:16px;border:1px solid rgba(181,88,255,.22);border-radius:12px;background:#110919">
+    <div style="font-size:20px;font-weight:900;color:#fff">itsme_naw</div>
+    <div style="margin-top:5px;color:#92899b;font-size:12px">discord user</div>
+  </div>
+</div>
+
+
+<button class="chat-launch" id="chatLaunch">CHAT WITH GAMEVAULT</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div>
+      <b id="chatTitle">GAMEVAULT SUPPORT</b>
+      <small id="chatSubtitle">Seller ↔ Owner</small>
+    </div>
+    <button class="close" id="closeChat">×</button>
+  </div>
+  <div class="chat-switch" id="chatSwitch">
+    <button class="active" id="sellerMode">SELLER CHAT</button>
+
+  </div>
+  <div class="owner-chat-list" id="ownerChatList" style="display:none"></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-compose">
+    <input id="chatInput" placeholder="Write a message...">
+    <button class="chat-send" id="chatSend">SEND</button>
+  </div>
+</div>
+
+
+<div class="admin" id="ownerChatAdmin" style="left:auto;right:20px;top:88px;width:min(440px,92vw);height:78vh">
+  <button class="close" id="closeOwnerChat">×</button>
+  <h3>SELLER CHATS</h3>
+  <p><small>Owner-only inbox. Customers cannot access this from the public chat window.</small></p>
+  <div class="owner-chat-list" id="ownerAdminList"></div>
+  <div class="chat-body" id="ownerAdminBody" style="height:55%;margin-top:8px;border:1px solid rgba(255,255,255,.06);border-radius:10px"></div>
+  <div class="chat-compose">
+    <input id="ownerAdminInput" placeholder="Reply to seller...">
+    <button class="chat-send" id="ownerAdminSend">SEND</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>(() => {
+  const $=id=>document.getElementById(id);
+  let me=null, products=[], cart=[], activeGame='ALL', ownerConversation=null;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toast=msg=>{const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+  const openModal=id=>{$('overlay').classList.add('open');document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));$(id).classList.add('open')};
+  const closeModals=()=>{$('overlay').classList.remove('open');document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))};
+  async function api(url,opts={}){const r=await fetch(url,{credentials:'same-origin',...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||'Request failed');return d}
+  function updateStatus(){ $('userStatus').textContent=me?`${me.role==='owner'?'Owner':'Seller'}: ${me.displayName}`:''; $('chatLaunch').textContent=me?.role==='seller'?'CHAT WITH GAMEVAULT':'CHAT WITH GAMEVAULT'; }
+
+  async function loadMe(){try{const d=await api('/api/me');me=d.user;updateStatus()}catch{}}
+  async function loadProducts(){const d=await api(activeGame==='ALL'?'/api/products':`/api/products?game=${encodeURIComponent(activeGame)}`);products=d.products;renderProducts()}
+  function renderProducts(){
+    const box=$('products');box.innerHTML='';
+    const list=products;
+    if(!list.length){box.innerHTML='<div style="color:#91889b">No items in this game yet.</div>';return}
+    list.forEach(p=>{
+      const el=document.createElement('article');el.className='product';
+      const visual=p.photo_url?`<img src="${esc(p.photo_url)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:contain;padding:14px;filter:drop-shadow(0 0 22px rgba(167,46,255,.45))">`:`<div class="fake-art">${esc(p.icon||'✦')}</div>`;
+      el.innerHTML=`<div class="badge">${esc(p.badge||'NEW')}</div><div class="art">${visual}</div><div class="name">${esc(p.name)}</div><div class="game-name">${esc(p.game)}</div><div class="price">$${(Number(p.price_cents)/100).toFixed(2)}</div><button class="buy">ADD TO CART 🛒</button>`;
+      box.appendChild(el);
+      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',`${x*12}deg`);el.style.setProperty('--rx',`${-y*12}deg`)});
+      el.addEventListener('pointerleave',()=>{el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')});
+      el.querySelector('.buy').onclick=()=>{cart.push(p);updateCart();openCart();toast('Added to cart')};
+    })
+  }
+  function updateCart(){ $('count').textContent=cart.length; $('total').textContent='$'+cart.reduce((s,p)=>s+Number(p.price_cents)/100,0).toFixed(2); $('cartItems').innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-item"><div><b>${esc(p.name)}</b><small>${esc(p.game)}</small></div><div style="text-align:right">$${(Number(p.price_cents)/100).toFixed(2)}<br><button class="remove" data-i="${i}">REMOVE</button></div></div>`).join(''):'<div class="empty">Your cart is empty.</div>'; $('cartItems').querySelectorAll('.remove').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.i,1);updateCart()}) }
+  const openCart=()=>{$('cartDrawer').classList.add('open')}, closeCart=()=>{$('cartDrawer').classList.remove('open')};
+
+  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=async()=>{activeGame=b.dataset.game;document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));b.classList.add('active');await loadProducts();$('shop').scrollIntoView({behavior:'smooth'})});
+  $('allGames').onclick=async()=>{activeGame='ALL';document.querySelectorAll('.game').forEach(x=>x.classList.remove('active'));await loadProducts();$('shop').scrollIntoView({behavior:'smooth'})};
+  $('cartBtn').onclick=openCart;$('closeCart').onclick=closeCart;
+  $('checkoutBtn').onclick=()=>toast(cart.length?'Checkout backend not connected yet.':'Cart is empty');
+
+  $('accountBtn').onclick=()=>openModal('accountModal');
+  $('signIn').onclick=async()=>{try{const d=await api('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('accountEmail').value,password:$('accountPassword').value})});me=d.user;closeModals();updateStatus();toast('Signed in');}catch(e){toast(e.message)}};
+  $('register').onclick=async()=>{try{const d=await api('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('accountEmail').value,password:$('accountPassword').value,displayName:$('accountName').value})});me=d.user;closeModals();updateStatus();toast('Seller account created');}catch(e){toast(e.message)}};
+
+  async function requireSeller(){if(!me){openModal('accountModal');toast('Sign in as a seller first');return false}if(me.role!=='seller'){toast('Owner accounts cannot use seller chat');return false}return true}
+  $('sellBtn').onclick=()=>{if(me?.role==='seller')openModal('sellModal');else openModal('accountModal')};
+  $('heroSell').onclick=()=>{if(me?.role==='seller')openModal('sellModal');else openModal('accountModal')};
+  $('sendSell').onclick=async()=>{if(!(await requireSeller()))return;try{await api('/api/sell-submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game:$('sellGame').value,itemName:$('sellItem').value,details:$('sellEmail').value})});closeModals();toast('Submitted to GameVault');$('sellGame').value='';$('sellItem').value='';$('sellEmail').value='';}catch(e){toast(e.message)}};
+
+  $('searchBtn').onclick=()=>openModal('searchModal');
+  $('doSearch').onclick=async()=>{const q=$('searchInput').value.trim().toLowerCase();closeModals();await loadProducts();if(q){[...$('products').children].forEach(c=>{if(!c.textContent.toLowerCase().includes(q))c.remove()});} $('shop').scrollIntoView({behavior:'smooth'});};
+
+  $('ownerBtn').onclick=()=>openModal('ownerLogin');
+  $('ownerLoginBtn').onclick=async()=>{try{const d=await api('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('ownerEmail').value,password:$('ownerPass').value})});me=d.user;if(me.role!=='owner'){toast('That account is not an owner account');return}closeModals();$('admin').classList.add('open');updateStatus();await loadAdmin();toast('Owner area opened')}catch(e){toast(e.message)}};
+
+  async function loadAdmin(){if(me?.role!=='owner')return;const d=await api('/api/products');const list=$('adminList');list.innerHTML=d.products.map(p=>`<div class="admin-item"><div style="display:flex;align-items:center;gap:10px">${p.photo_url?`<img src="${esc(p.photo_url)}" style="width:44px;height:44px;object-fit:contain;background:#08050b;border-radius:7px">`:''}<div><b>${esc(p.name)}</b><small>${esc(p.game)} · $${(Number(p.price_cents)/100).toFixed(2)}</small></div></div><button class="btn danger" data-rm="${p.id}" style="padding:7px 9px;font-size:11px">REMOVE</button></div>`).join('');list.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{try{await api('/api/owner/products/'+b.dataset.rm,{method:'DELETE'});await loadProducts();await loadAdmin();toast('Item removed')}catch(e){toast(e.message)}})}
+  $('closeAdmin').onclick=()=>{$('admin').classList.remove('open')};
+  $('pPhoto').onchange=()=>{const f=$('pPhoto').files[0];if(!f){$('photoPreview').innerHTML='';return}if(f.size>3*1024*1024){toast('Photo must be under 3 MB');$('pPhoto').value='';return}const r=new FileReader();r.onload=()=>{$('photoPreview').innerHTML=`<img src="${r.result}" style="width:120px;height:85px;object-fit:contain;border:1px solid rgba(181,88,255,.35);border-radius:9px;padding:5px">`};r.readAsDataURL(f)};
+  $('addProduct').onclick=async()=>{if(me?.role!=='owner'){toast('Owner login required');return}const fd=new FormData();fd.append('name',$('pName').value);fd.append('game',$('pGame').value);fd.append('price',$('pPrice').value);fd.append('badge',$('pBadge').value||'NEW');fd.append('icon',$('pIcon').value||'✦');if($('pPhoto').files[0])fd.append('photo',$('pPhoto').files[0]);try{await api('/api/owner/products',{method:'POST',body:fd});$('pName').value='';$('pPrice').value='';$('pBadge').value='';$('pIcon').value='';$('pPhoto').value='';$('photoPreview').innerHTML='';await loadProducts();await loadAdmin();toast('Item added')}catch(e){toast(e.message)}};
+
+  $('chatLaunch').onclick=async()=>{if(!(await requireSeller()))return;$('chatPanel').classList.add('open');await loadSellerChat()};$('closeChat').onclick=()=>$('chatPanel').classList.remove('open');
+  async function loadSellerChat(){const d=await api('/api/chat/my');$('chatSubtitle').textContent='Seller ↔ Owner';$('chatBody').innerHTML=d.messages.length?d.messages.map(m=>`<div class="chat-msg ${m.sender_role==='owner'?'owner':'seller'}">${esc(m.body)}<time>${new Date(m.created_at).toLocaleString()}</time></div>`).join(''):'<div class="chat-empty">Start a conversation with GameVault.</div>';$('chatBody').scrollTop=$('chatBody').scrollHeight}
+  $('chatSend').onclick=async()=>{try{if(!(await requireSeller()))return;const body=$('chatInput').value.trim();if(!body)return;await api('/api/chat/my/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body})});$('chatInput').value='';await loadSellerChat()}catch(e){toast(e.message)}};
+  $('chatInput').onkeydown=e=>{if(e.key==='Enter')$('chatSend').click()};
+
+  $('openOwnerChat').onclick=async()=>{if(me?.role!=='owner'){toast('Owner login required');return}$('admin').classList.remove('open');$('ownerChatAdmin').classList.add('open');await loadOwnerChats()};$('closeOwnerChat').onclick=()=>$('ownerChatAdmin').classList.remove('open');
+  async function loadOwnerChats(){const d=await api('/api/owner/chats');$('ownerAdminList').innerHTML=d.conversations.length?d.conversations.map(c=>`<div class="owner-chat-row ${ownerConversation===c.id?'active':''}" data-cid="${c.id}"><b>${esc(c.display_name)}</b><small>${esc(c.email)}<br>${esc(c.last_message||'No messages')}</small></div>`).join(''):'<div class="chat-empty">No seller conversations yet.</div>';$('ownerAdminList').querySelectorAll('[data-cid]').forEach(r=>r.onclick=async()=>{ownerConversation=+r.dataset.cid;await loadOwnerMessages();await loadOwnerChats()})}
+  async function loadOwnerMessages(){if(!ownerConversation){$('ownerAdminBody').innerHTML='<div class="chat-empty">Select a seller.</div>';return}const d=await api('/api/owner/chats/'+ownerConversation);$('ownerAdminBody').innerHTML=d.messages.map(m=>`<div class="chat-msg ${m.sender_role==='owner'?'owner':'seller'}">${esc(m.body)}<time>${new Date(m.created_at).toLocaleString()}</time></div>`).join('');$('ownerAdminBody').scrollTop=$('ownerAdminBody').scrollHeight}
+  $('ownerAdminSend').onclick=async()=>{if(!ownerConversation)return;const body=$('ownerAdminInput').value.trim();if(!body)return;try{await api('/api/owner/chats/'+ownerConversation+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body})});$('ownerAdminInput').value='';await loadOwnerMessages();await loadOwnerChats()}catch(e){toast(e.message)}};
+  $('ownerAdminInput').onkeydown=e=>{if(e.key==='Enter')$('ownerAdminSend').click()};
+
+  $('contactUsLink').onclick=e=>{e.preventDefault();openModal('contactModal')};
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);$('overlay').onclick=closeModals;
+  loadMe().then(loadProducts).catch(e=>toast(e.message));updateCart();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gamevault
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - gamevault_db:/var/lib/postgresql/data
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/gamevault
+      JWT_SECRET: change-this-before-public-use
+      OWNER_EMAIL: owner@example.com
+      OWNER_PASSWORD: change-this-owner-password
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+volumes:
+  gamevault_db:
